@@ -1,6 +1,4 @@
 let isProcessing = false;
-let creatingOffscreenDocument = null;
-const OFFSCREEN_DOCUMENT_PATH = "offscreen.html";
 const MAX_CONTEXT_CHARS = 60000;
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -22,66 +20,9 @@ async function safeSend(tabId, msg) {
   }
 }
 
-async function hasOffscreenDocument() {
-  if (chrome.offscreen?.hasDocument) {
-    return await chrome.offscreen.hasDocument();
-  }
-
-  if (chrome.runtime.getContexts) {
-    const contexts = await chrome.runtime.getContexts({
-      contextTypes: ["OFFSCREEN_DOCUMENT"],
-      documentUrls: [chrome.runtime.getURL(OFFSCREEN_DOCUMENT_PATH)]
-    });
-    return contexts.length > 0;
-  }
-
-  return false;
-}
-
-async function ensureOffscreenDocument() {
-  if (await hasOffscreenDocument()) return;
-  if (creatingOffscreenDocument) {
-    await creatingOffscreenDocument;
-    return;
-  }
-
-  creatingOffscreenDocument = chrome.offscreen.createDocument({
-    url: OFFSCREEN_DOCUMENT_PATH,
-    reasons: ["DISPLAY_MEDIA"],
-    justification: "Capture a user-selected screen for screenshot-based AI analysis."
-  });
-
-  try {
-    await creatingOffscreenDocument;
-  } finally {
-    creatingOffscreenDocument = null;
-  }
-}
-
-function chooseDesktopMedia(sources) {
-  return new Promise((resolve) => {
-    chrome.desktopCapture.chooseDesktopMedia(sources, (streamId, options) => {
-      resolve({ streamId, options });
-    });
-  });
-}
-
-async function captureScreenImage() {
-  await ensureOffscreenDocument();
-
-  const { streamId } = await chooseDesktopMedia(["screen"]);
-  if (!streamId) return null;
-
-  const response = await chrome.runtime.sendMessage({
-    type: "CAPTURE_SCREENSHOT",
-    streamId
-  });
-
-  if (!response?.dataUrl) {
-    throw new Error(response?.error || "Failed to capture screen");
-  }
-
-  return response.dataUrl;
+async function captureScreenImage(windowId) {
+  // Silent capture of the visible tab — no picker prompt, no offscreen doc.
+  return await chrome.tabs.captureVisibleTab(windowId, { format: "png" });
 }
 
 function supportsImageInput(modelId, models = []) {
@@ -224,10 +165,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     askAI({ text: msg.text, useContext: Boolean(msg.useContext) }).then(sendResponse);
     return true;
   }
-  if (msg.type === "CAPTURE_SCREENSHOT") {
-    // Offscreen document replies directly to this message.
-    return;
-  }
   return true; // async
 });
 
@@ -255,7 +192,7 @@ chrome.commands.onCommand.addListener(async (command) => {
     await safeSend(tab.id, { type: "SHOW_LOADING", cursorPos });
 
     try {
-      const imageDataUrl = await captureScreenImage();
+      const imageDataUrl = await captureScreenImage(tab.windowId);
       if (!imageDataUrl) {
         await safeSend(tab.id, { type: "CLEAR_UI" });
         isProcessing = false;

@@ -112,7 +112,10 @@
       opacity: "0",
       transition: "opacity 0.12s ease",
       pointerEvents: "none",
-      whiteSpace: "nowrap",
+      whiteSpace: "pre-wrap",
+      wordBreak: "break-word",
+      maxWidth: "320px",
+      lineHeight: "1.4",
       border: "none",
       outline: "none",
       boxShadow: "none"
