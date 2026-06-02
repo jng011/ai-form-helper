@@ -4,6 +4,8 @@ A tiny Chrome extension that lets you highlight text on a webpage and get a shor
 
 You do not need to know how to code to use it. The only slightly annoying part is that Chrome makes you install this as a "developer mode" extension because it is not in the Chrome Web Store yet.
 
+Important: Chrome may show the extension name as **Transcript Generator**. That is the same thing. It is just wrapped/labeled as the transcript thingy right now, so do not panic if you do not see the exact words "AI Form Helper."
+
 ## What This Does
 
 - Press `Option+Z` on Mac, then highlight text on a webpage.
@@ -67,7 +69,7 @@ When it is on, Chrome will show extra buttons near the top-left, including **Loa
 4. Click the folder once.
 5. Click **Select** or **Open**.
 
-If it worked, you should see **AI Form Helper** or **Transcript Generator** appear on the Extensions page.
+If it worked, you should see **Transcript Generator** appear on the Extensions page. That is this extension. The project is called AI Form Helper here, but the Chrome wrapper still uses the Transcript Generator name.
 
 ## Step 5: Pin It To Chrome
 
