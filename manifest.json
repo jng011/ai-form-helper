@@ -7,6 +7,8 @@
     "contextMenus",
     "storage",
     "unlimitedStorage",
+    "desktopCapture",
+    "offscreen",
     "activeTab",
     "scripting",
     "tabs"
@@ -48,6 +50,20 @@
         "mac": "Alt+Shift+Z"
       },
       "description": "Start highlight mode with document context"
+    },
+    "capture-screen": {
+      "suggested_key": {
+        "default": "Alt+X",
+        "mac": "Alt+X"
+      },
+      "description": "Capture screen and ask AI"
+    },
+    "capture-screen-context": {
+      "suggested_key": {
+        "default": "Alt+Shift+X",
+        "mac": "Alt+Shift+X"
+      },
+      "description": "Capture screen with document context"
     }
   },
   "icons": {

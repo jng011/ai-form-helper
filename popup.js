@@ -35,9 +35,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return model.id?.includes(":free") || (hasPricing && prompt === 0 && completion === 0);
   }
 
+  function isVisionModel(model) {
+    const inputModalities = model?.architecture?.input_modalities || [];
+    return inputModalities.includes("image");
+  }
+
   function modelLabel(model) {
     const name = model.name || model.id;
-    return `${name}${isFreeModel(model) ? " (free)" : ""}`;
+    const parts = [name];
+    if (isVisionModel(model)) parts.push("vision");
+    if (isFreeModel(model)) parts.push("free");
+    return parts.length > 1 ? `${parts[0]} (${parts.slice(1).join(", ")})` : parts[0];
   }
 
   function setModelStatus(text, color = "#666") {
@@ -104,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const response = await fetch("https://openrouter.ai/api/v1/models?output_modalities=text");
+      const response = await fetch("https://openrouter.ai/api/v1/models?output_modalities=all");
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const json = await response.json();
       const models = Array.isArray(json.data) ? json.data : [];

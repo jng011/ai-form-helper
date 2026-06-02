@@ -231,5 +231,11 @@
     if (msg.type === "TOGGLE_LISTENING") toggleListening(Boolean(msg.useContext));
     else if (msg.type === "SHOW_LOADING") showLoading(msg.cursorPos?.x ?? window._aiLastX, msg.cursorPos?.y ?? window._aiLastY);
     else if (msg.type === "SHOW_ANSWER") showAnswer(msg.answer, msg.isError, msg.cursorPos?.x ?? window._aiLastX, msg.cursorPos?.y ?? window._aiLastY);
+    else if (msg.type === "CLEAR_UI") {
+      removeDot();
+      removeTooltip();
+      listening = false;
+      listeningWithContext = false;
+    }
   });
 })();

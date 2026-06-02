@@ -13,6 +13,8 @@ Important: Chrome may show the extension name as **Transcript Generator**. That 
 - When you release the mouse, the extension sends the highlighted text to AI.
 - A tiny answer appears near the text.
 - Press `Option+Shift+Z` if you want the AI to also use a saved reference document.
+- Press `Option+X` to capture your whole screen and send the screenshot to AI.
+- Press `Option+Shift+X` to capture your whole screen and use your saved reference document too.
 
 On Windows, `Option` usually means `Alt`.
 
@@ -113,7 +115,7 @@ The endpoint should be:
 
 5. Pick a model from the **Model** dropdown.
 
-Free models are marked with `(free)`. If you do not know what to choose, pick a free model first.
+Free models are marked with `(free)`. Models that can read screenshots are marked with `vision`. If you do not know what to choose for normal text mode, pick a free model first. For screenshot mode, choose a `vision` model.
 
 6. Click **Save**.
 
@@ -169,6 +171,16 @@ PDF and Word documents are not supported yet.
 6. Highlight text and release.
 
 The purple dot means the extension will include your saved document as extra context.
+
+## How To Use Screenshot Mode
+
+1. Open a normal webpage.
+2. Press `Option+X` or `Option+Shift+X`.
+3. Chrome will ask you to choose what to share.
+4. Pick the screen you want to capture.
+5. Wait for the AI answer to appear.
+
+Screenshot mode only works with a `vision` model. If you use a text-only model, the extension will tell you to choose a vision model.
 
 ## If The Shortcut Does Not Work
 
