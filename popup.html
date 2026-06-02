@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 260px;
+      background: #0f0f14;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 12px;
+      padding: 14px;
+    }
+    .header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .header img { width: 20px; height: 20px; }
+    h2 { font-size: 13px; font-weight: 600; color: #b0a8ff; letter-spacing: 0.03em; }
+    label {
+      display: block; font-size: 10px; color: #666;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 3px; margin-top: 10px;
+    }
+    input, select {
+      width: 100%; background: #1a1a24; border: 1px solid #2a2a3a;
+      border-radius: 5px; color: #e0e0e0; padding: 6px 8px;
+      font-size: 11px; outline: none;
+    }
+    input:focus, select:focus { border-color: #6b5fff; }
+    select option { background: #1a1a24; }
+    #customModelWrap { margin-top: 5px; }
+    input[type="file"] {
+      padding: 5px;
+      color: #888;
+    }
+    button {
+      width: 100%; margin-top: 12px; padding: 7px;
+      background: #5b4fff; color: white; border: none;
+      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #7b6fff; }
+    .secondary {
+      margin-top: 6px;
+      background: #242434;
+      color: #aaa;
+    }
+    .secondary:hover { background: #303044; }
+    #docStatus, #modelStatus {
+      margin-top: 5px;
+      color: #666;
+      font-size: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #status { margin-top: 6px; text-align: center; font-size: 10px; height: 12px; }
+    .hint {
+      margin-top: 10px; font-size: 10px; color: #333; text-align: center; line-height: 1.5;
+    }
+    .hint kbd {
+      background: #1a1a24; border: 1px solid #2a2a3a;
+      border-radius: 3px; padding: 1px 5px; color: #666; font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon32.png" alt="">
+    <h2>Transcript Generator</h2>
+  </div>
+
+  <label>API Key</label>
+  <input type="password" id="apiKey" placeholder="sk-or-v1-..." autocomplete="off">
+
+  <label>Endpoint</label>
+  <input type="text" id="apiUrl" placeholder="https://openrouter.ai/api/v1/chat/completions">
+
+  <label>Model</label>
+  <select id="model">
+    <option value="openai/gpt-4o-mini">Loading OpenRouter models...</option>
+    <option value="custom">Custom…</option>
+  </select>
+  <div id="modelStatus">Loading models</div>
+  <button class="secondary" id="refreshModels">Refresh Models</button>
+
+  <div id="customModelWrap" style="display:none;">
+    <input type="text" id="customModel" placeholder="provider/model-name">
+  </div>
+
+  <label>Reference Doc</label>
+  <input type="file" id="contextFile" accept=".txt,.md,.csv,.json,.html,.xml,.js,.ts,.py,.java,.c,.cpp,.css">
+  <div id="docStatus">No document saved</div>
+  <button class="secondary" id="clearDoc">Clear Document</button>
+
+  <button id="save">Save</button>
+  <div id="status"></div>
+
+  <div class="hint">
+    <kbd>⌥Z</kbd> normal<br>
+    <kbd>⌥⇧Z</kbd> with saved doc
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
